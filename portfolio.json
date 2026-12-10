@@ -17,7 +17,7 @@
     "name": "Donate",
     "role": "Tài chợ cho tui đi ",
     "description": "Hết tiền rồi. HuHu!",
-    "url": "<sript>import { SePayPgClient } from 'sepay-pg-node';
+    "url": "<script>import { SePayPgClient } from 'sepay-pg-node';
 
 const client = new SePayPgClient({
   env: 'sandbox',
@@ -45,7 +45,7 @@ return (
     ))}
     <button type="submit">Pay now</button>
   </form>
-);</sript>"
+);</script>"
   },
   "contacts": [
     { "service": "Studio Website", "url": "https://spermwhale.studio" },
