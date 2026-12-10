@@ -1,0 +1,26 @@
+{
+  "profile": {
+    "nickname": "Soc Pol",
+    "tagline": "Life & Chill",
+    "keywords": ["Minimalist", "Discover", "Road trip"],
+    "heroImage": "",
+    "heroIntro": "Một góc nhỏ lưu giữ những suy nghĩ tối giản, những hành trình xê dịch và các dự án độc lập."
+  },
+  "about": {
+    "title": "Về bản thân",
+    "paragraphs": [
+      "Mình là Soc Pol, hiện đang theo học ngành Cơ điện tử.",
+      "Ngoài những giờ làm việc với mạch điện và hệ thống cơ khí, mình tìm hiểu về Tài chính, Tài sản mã hóa, Công nghệ thông tin và tìm sự cân bằng qua việc Làm vườn."
+    ]
+  },
+  "studio": {
+    "name": "spermwhale.studio",
+    "role": "Studio sáng tạo độc lập",
+    "description": "Không gian thử nghiệm các ý tưởng số, sản phẩm độc lập và những câu chuyện mang dấu ấn riêng.",
+    "url": "https://spermwhale.studio"
+  },
+  "contacts": [
+    { "service": "Studio Website", "url": "https://spermwhale.studio" },
+    { "service": "Email", "url": "mailto:contact@spermwhale.studio" }
+  ]
+}
