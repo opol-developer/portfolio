@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soc Pol, Life &amp; Chill</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F3EB;--teal:#1D3537;--wood:#8A6A43;--ink:#1B1B1B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:300 1.05rem/1.8 "Be Vietnam Pro",system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,.quote,.contacts a{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15}
+a{color:inherit}a:focus-visible{outline:2px solid var(--wood);outline-offset:4px}
+.hero{display:grid;grid-template-columns:2fr 1fr;min-height:100vh}
+/* khung ảnh vòm kiểu cửa Đông Dương, nền lá sách */
+.frame{background:var(--teal) repeating-linear-gradient(transparent 0 13px,#ffffff12 13px 14px);padding:6vh 6vw 0;display:flex}
+.arch{flex:1;position:relative;border:1px solid var(--wood);border-bottom:0;border-radius:50vw 50vw 0 0/38vh 38vh 0 0;outline:1px solid var(--wood);outline-offset:10px;overflow:hidden;min-height:70vh;display:grid;place-items:center;color:#F6F3EB;font:italic 500 6rem "Cormorant Garamond",serif}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover{align-self:center;padding:3rem 3vw}
+h1{font-size:clamp(3rem,6.5vw,6.5rem);color:var(--teal);line-height:1}
+.quote{font-style:italic;font-size:2rem;color:var(--wood)}
+.keys{list-style:none;margin:2rem 0;border-block:1px solid var(--wood);padding:.8rem 0}
+section{max-width:1000px;margin:auto;padding:7rem 7vw 0}
+h2{font-size:clamp(2.2rem,5vw,3.5rem);color:var(--teal);margin-bottom:1.5rem}
+#about div{margin-left:18%;max-width:34em}
+#about p{margin-bottom:1.2rem}
+#about p:first-child::first-letter{float:left;font:600 4.2rem/.9 "Cormorant Garamond",serif;padding:.1em .12em 0 0;color:var(--wood)}
+.studio{border:3px double var(--wood);padding:2.5rem;margin-right:12%}
+.contacts{list-style:none;padding-bottom:6rem}
+.contacts a{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--wood);text-decoration:none;font-size:1.7rem}
+.contacts a:hover{color:var(--wood)}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr}
+ .frame{padding:2rem 2rem 0}
+ .arch{min-height:65vh}
+ .cover{padding:3rem 7vw 0}
+ section{padding-top:5rem}
+ #about div,.studio{margin:0}
+ .studio{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="frame"><div class="arch" id="arch"></div></div>
+  <div class="cover">
+    <h1 id="nickname"></h1>
+    <p class="quote" id="tagline"></p>
+    <ul class="keys" id="keywords"></ul>
+    <p id="intro"></p>
+  </div>
+</header>
+<main>
+  <section id="about"><h2 id="aboutTitle"></h2><div id="paragraphs"></div></section>
+  <section>
+    <div class="studio">
+      <h2 id="studioName"></h2>
+      <p class="quote" id="studioRole"></p>
+      <p id="studioDesc"></p>
+      <p><a id="studioLink" target="_blank" rel="noopener">Ghé thăm studio</a></p>
+    </div>
+  </section>
+  <section><h2>Liên hệ</h2><ul class="contacts" id="contacts"></ul></section>
+</main>
+<script>
+// 👉 DÁN LINK RAW CỦA BẠN VÀO ĐÂY (thay USERNAME và REPO):
+const JSON_CONFIG_URL = "https://raw.githubusercontent.com/USERNAME/REPO/main/portfolio.json";
+
+const DEFAULT_DATA = {
+  "profile": {
+    "nickname": "Soc Pol",
+    "tagline": "Life & Chill",
+    "keywords": [
+      "Minimalist",
+      "Discover",
+      "Road trip"
+    ],
+    "heroImage": "",
+    "heroIntro": "Một góc nhỏ lưu giữ những suy nghĩ tối giản, những hành trình xê dịch và các dự án độc lập."
+  },
+  "about": {
+    "title": "Về bản thân",
+    "paragraphs": [
+      "Mình là Soc Pol, hiện đang theo học ngành Cơ điện tử.",
+      "Ngoài những giờ làm việc với mạch điện và hệ thống cơ khí, mình tìm hiểu về Tài chính, Tài sản mã hóa, Công nghệ thông tin và tìm sự cân bằng qua việc Làm vườn."
+    ]
+  },
+  "studio": {
+    "name": "spermwhale.studio",
+    "role": "Studio sáng tạo độc lập",
+    "description": "Không gian thử nghiệm các ý tưởng số, sản phẩm độc lập và những câu chuyện mang dấu ấn riêng.",
+    "url": "https://spermwhale.studio"
+  },
+  "contacts": [
+    {
+      "service": "Studio Website",
+      "url": "https://spermwhale.studio"
+    },
+    {
+      "service": "Email",
+      "url": "mailto:contact@spermwhale.studio"
+    }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+const safe = url => /^(https?:|mailto:|tel:)/i.test(url || "") ? url : "";
+
+function render(d) {
+  const p = { ...DEFAULT_DATA.profile, ...d.profile };
+  const a = { ...DEFAULT_DATA.about, ...d.about };
+  const s = { ...DEFAULT_DATA.studio, ...d.studio };
+  const list = v => Array.isArray(v) ? v : [];
+
+  $("nickname").textContent = p.nickname;
+  $("tagline").textContent = p.tagline;
+  $("intro").textContent = p.heroIntro;
+  $("keywords").replaceChildren(...list(p.keywords).map(k => el("li", k)));
+  document.title = `${p.nickname}, ${p.tagline}`;
+
+  // Ảnh lỗi hoặc để trống: hiện chữ cái đầu của biệt danh
+  $("arch").textContent = String(p.nickname).charAt(0);
+  if (safe(p.heroImage)) {
+    const img = el("img", "");
+    img.alt = "Chân dung " + p.nickname;
+    img.onerror = () => img.remove();
+    img.src = p.heroImage;
+    $("arch").append(img);
+  }
+
+  $("aboutTitle").textContent = a.title;
+  $("paragraphs").replaceChildren(...list(a.paragraphs).map(t => el("p", t)));
+
+  $("studioName").textContent = s.name;
+  $("studioRole").textContent = s.role;
+  $("studioDesc").textContent = s.description;
+  $("studioLink").href = safe(s.url) || "#";
+
+  $("contacts").replaceChildren(...list(d.contacts ?? DEFAULT_DATA.contacts)
+    .filter(c => c && safe(c.url))
+    .map(c => {
+      const link = el("a", "");
+      link.href = c.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.append(el("span", c.service), el("span", "↗"));
+      const li = el("li", "");
+      li.append(link);
+      return li;
+    }));
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  render(DEFAULT_DATA); // hiện ngay, không bao giờ trắng trang
+  if (JSON_CONFIG_URL.includes("USERNAME/REPO")) return;
+  try {
+    const res = await fetch(JSON_CONFIG_URL, { cache: "no-cache" });
+    if (res.ok) render(await res.json());
+  } catch (e) {
+    console.warn("Dùng dữ liệu mặc định:", e);
+    render(DEFAULT_DATA);
+  }
+});
+</script>
+</body>
+</html>
