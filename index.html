@@ -66,7 +66,7 @@ h2{font-size:clamp(2.2rem,5vw,3.5rem);color:var(--teal);margin-bottom:1.5rem}
 // 👉 DÁN LINK RAW CỦA BẠN VÀO ĐÂY (thay USERNAME và REPO):
 const JSON_CONFIG_URL = "https://raw.githubusercontent.com/opol-developer/portfolio/refs/heads/main/portfolio.json";
 
-<!--const DEFAULT_DATA = {
+const DEFAULT_DATA = {
   "profile": {
     "nickname": "Soc Pol",
     "tagline": "Life & Chill",
@@ -101,7 +101,7 @@ const JSON_CONFIG_URL = "https://raw.githubusercontent.com/opol-developer/portfo
       "url": "mailto:contact@spermwhale.studio"
     }
   ]
-};-->
+};
 
 const $ = id => document.getElementById(id);
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
@@ -153,7 +153,7 @@ function render(d) {
 
 document.addEventListener("DOMContentLoaded", async () => {
   render(DEFAULT_DATA); // hiện ngay, không bao giờ trắng trang
-  if (JSON_CONFIG_URL.includes("USERNAME/REPO")) return;
+  if (JSON_CONFIG_URL.includes("opol-developer/portfolio")) return;
   try {
     const res = await fetch(JSON_CONFIG_URL, { cache: "no-cache" });
     if (res.ok) render(await res.json());
